@@ -1,0 +1,260 @@
+/* Responsive CSS File */
+
+/* Extra small devices (phones, 576px and down) */
+@media (max-width: 576px) {
+    .main-container {
+        margin: 10px;
+        border-radius: 5px;
+    }
+    
+    .stat-card {
+        margin-bottom: 10px;
+    }
+    
+    .table-responsive {
+        font-size: 12px;
+    }
+    
+    .btn-custom {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+    
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.3rem; }
+    h4 { font-size: 1.1rem; }
+    h5 { font-size: 1rem; }
+    
+    .modal-dialog {
+        margin: 10px;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+    }
+    
+    .search-box {
+        width: 100% !important;
+        margin-bottom: 10px;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+    .main-container {
+        margin: 15px;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    .main-container {
+        margin: 20px auto;
+        max-width: 95%;
+    }
+    
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .main-container {
+        max-width: 1200px;
+    }
+    
+    .sidebar {
+        display: block !important;
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .main-container {
+        max-width: 1400px;
+    }
+}
+
+/* Print specific styles */
+@media print {
+    @page {
+        margin: 0.5cm;
+        size: A4 portrait;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+    }
+    
+    .main-container {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+    
+    table {
+        page-break-inside: auto;
+    }
+    
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    
+    thead {
+        display: table-header-group;
+    }
+    
+    tfoot {
+        display: table-footer-group;
+    }
+    
+    .no-break {
+        page-break-inside: avoid;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #1a1a1a;
+        color: #f0f0f0;
+    }
+    
+    .main-container {
+        background: #2d2d2d;
+        color: #f0f0f0;
+    }
+    
+    .card {
+        background: #3d3d3d;
+        color: #f0f0f0;
+    }
+    
+    .table {
+        color: #f0f0f0;
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: #4d4d4d;
+    }
+    
+    .form-control, .form-select {
+        background-color: #3d3d3d;
+        border-color: #5d5d5d;
+        color: #f0f0f0;
+    }
+    
+    .modal-content {
+        background-color: #3d3d3d;
+        color: #f0f0f0;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #000000;
+        --secondary-color: #0000ff;
+        --success-color: #008000;
+        --danger-color: #ff0000;
+        --warning-color: #ffa500;
+    }
+    
+    .btn-custom {
+        border: 2px solid #000;
+    }
+    
+    .card {
+        border: 2px solid #000;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .card:hover,
+    .stat-card:hover {
+        transform: none;
+    }
+}
+
+/* Mobile navigation */
+.mobile-nav-toggle {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .mobile-nav-toggle {
+        display: block;
+    }
+    
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -300px;
+        width: 300px;
+        height: 100vh;
+        z-index: 1050;
+        transition: left 0.3s ease;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+    
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1040;
+    }
+    
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+
+/* Touch device optimization */
+@media (hover: none) and (pointer: coarse) {
+    .btn-custom {
+        padding: 12px 20px;
+        min-height: 44px;
+    }
+    
+    .form-control, .form-select {
+        min-height: 44px;
+        font-size: 16px;
+    }
+    
+    .table td, .table th {
+        padding: 12px 8px;
+    }
+}
+
+/* Landscape orientation */
+@media (orientation: landscape) and (max-height: 500px) {
+    .main-container {
+        margin: 5px;
+    }
+    
+    .stat-card {
+        padding: 10px;
+        margin-bottom: 5px;
+    }
+}
